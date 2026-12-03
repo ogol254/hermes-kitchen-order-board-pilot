@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251e">
+  <title>Pass &amp; Pine — Kitchen board</title>
+  <style>
+    :root { color-scheme: light; --ink: #17231e; --muted: #68776e; --paper: #f5f5ef; --card: #fffefa; --green: #245b46; --line: #e2e5dc; --amber: #aa6b24; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header { background: #10251e; color: #fffefa; padding: 1.3rem max(1.25rem, calc((100vw - 1100px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { font-weight: 750; letter-spacing: -.03em; font-size: 1.3rem; }
+    .brand span { color: #a8c9a9; }
+    .service { color: #c4d1c7; font-size: .9rem; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .eyebrow { color: var(--green); text-transform: uppercase; font-size: .75rem; font-weight: 800; letter-spacing: .14em; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.055em; margin: .3rem 0 .2rem; line-height: 1.1; }
+    .intro { color: var(--muted); margin: 0; }
+    .board-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
+    .live { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    .live i { display: inline-block; width: .55rem; height: .55rem; background: #7b9d65; border-radius: 50%; margin-right: .4rem; }
+    .orders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+    .order-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem; box-shadow: 0 3px 12px #19332308; }
+    .order-meta { display: flex; justify-content: space-between; gap: .5rem; align-items: center; color: var(--muted); font-size: .82rem; }
+    .ticket { font-weight: 750; color: var(--green); }
+    .status { display: inline-block; border-radius: 999px; padding: .2rem .65rem; background: #edf2e8; color: #426035; font-size: .76rem; font-weight: 750; }
+    .order-card[data-status="Preparing"] .status { background: #fff0d9; color: #89551d; }
+    .order-card[data-status="Ready"] .status { background: #e3f2e8; color: #246040; }
+    h2 { font-size: 1.25rem; margin: 1.15rem 0 .1rem; letter-spacing: -.02em; }
+    .items { color: var(--muted); margin: 0 0 1rem; font-size: .92rem; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+    .time { font-size: .82rem; color: var(--muted); }
+    button { border: 0; border-radius: 8px; padding: .65rem .9rem; background: var(--green); color: white; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+    button:hover:not(:disabled) { background: #174632; }
+    button:focus-visible { outline: 3px solid #e6a94f; outline-offset: 3px; }
+    button:disabled { background: #e8ece7; color: #53655a; cursor: default; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
+    @media (max-width: 560px) { header { align-items: flex-start; flex-direction: column; gap: .15rem; } .board-head { align-items: flex-start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Pass <span>&amp;</span> Pine</div>
+    <div class="service">Kitchen service · Sample board</div>
+  </header>
+  <main>
+    <div class="board-head">
+      <div>
+        <div class="eyebrow">Tuesday lunch · Demo orders</div>
+        <h1>Kitchen board</h1>
+        <p class="intro">A simple view of what’s cooking and what’s ready to go.</p>
+      </div>
+      <div class="live"><i aria-hidden="true"></i>Sample data · changes reset on refresh</div>
+    </div>
+    <section class="orders" aria-label="Sample kitchen orders">
+      <article class="order-card" data-status="New">
+        <div class="order-meta"><span class="ticket">Order #104</span><span class="status" aria-live="polite">New</span></div>
+        <h2>Miso ramen</h2><p class="items">Shoyu broth · corn · soft egg</p>
+        <div class="card-foot"><span class="time">Dine-in · 12:14</span><button type="button" aria-label="Advance order 104">Advance order</button></div>
+      </article>
+      <article class="order-card" data-status="New">
+        <div class="order-meta"><span class="ticket">Order #105</span><span class="status" aria-live="polite">New</span></div>
+        <h2>Garden bowl</h2><p class="items">Brown rice · avocado · sesame</p>
+        <div class="card-foot"><span class="time">Pickup · 12:18</span><button type="button" aria-label="Advance order 105">Advance order</button></div>
+      </article>
+      <article class="order-card" data-status="New">
+        <div class="order-meta"><span class="ticket">Order #106</span><span class="status" aria-live="polite">New</span></div>
+        <h2>Crispy tofu tacos</h2><p class="items">Three tacos · lime slaw · salsa verde</p>
+        <div class="card-foot"><span class="time">Dine-in · 12:21</span><button type="button" aria-label="Advance order 106">Advance order</button></div>
+      </article>
+    </section>
+    <footer>Fictional sample orders for a static coordination pilot.</footer>
+  </main>
+  <script>
+    (() => {
+      const statuses = ['New', 'Preparing', 'Ready'];
+      document.querySelectorAll('.order-card').forEach((card) => {
+        const button = card.querySelector('button');
+        button.addEventListener('click', () => {
+          const nextIndex = statuses.indexOf(card.dataset.status) + 1;
+          if (nextIndex >= statuses.length) return;
+          const nextStatus = statuses[nextIndex];
+          card.dataset.status = nextStatus;
+          card.querySelector('.status').textContent = nextStatus;
+          button.disabled = nextIndex === statuses.length - 1;
+          button.textContent = nextIndex === statuses.length - 1 ? 'Complete' : 'Advance order';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
